@@ -6,6 +6,7 @@ import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
+import io.github.cdimascio.dotenv.Dotenv;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -17,9 +18,10 @@ import java.util.concurrent.TimeUnit;
 
 public class TownCrierBot extends TelegramLongPollingBot {
 
-    HolidayFetcher fetcher = new HolidayFetcher();
+    Dotenv dotenv = Dotenv.load();
+    private final String token = dotenv.get("BOT_TOKEN");
 
-    private final String token = System.getenv("BOT_TOKEN");
+    HolidayFetcher fetcher = new HolidayFetcher();
 
     private final long chatId = -5002321787L;
 
